@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="零点开场">
+  <meta name="description" content="零点开场：一部手机，3–10 人的跨年派对竞技游戏。">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+  <script src="nian.js" defer></script>
+  <script src="dice.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="app.js" defer></script>
+  <title>零点开场 · Midnight Club</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <button class="wordmark" type="button" data-action="home" aria-label="零点开场首页">
+        <span class="logo" data-icon="brand" aria-hidden="true"></span>
+        <span><strong>零点开场</strong><small>跨年夜 · 十二点</small></span>
+      </button>
+      <nav class="nav-actions" aria-label="辅助功能">
+        <button class="nav-button" type="button" data-action="clock"><span data-icon="clock"></span><span>跨年倒计时</span></button>
+        <button class="nav-button nav-help" type="button" data-action="rules"><span data-icon="help"></span><span>游戏规则</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell" tabindex="-1"></main>
+  <footer class="shell footer"><span>零点开场 <span class="footer-sep">·</span> 新年牌局</span><span>碰杯随意，胜负认真。</span></footer>
+  <dialog id="overlay" aria-labelledby="dialog-title"></dialog>
+  <template id="home-template">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-art" aria-hidden="true" width="880" height="720"></canvas>
+      <div class="hero-copy">
+        <div class="eyebrow hero-label"><i class="live-dot"></i> <span id="edition">跨年派对</span></div>
+        <h1 id="hero-title">今晚，<br><em>全员上场。</em></h1>
+        <p>一部手机，七种玩法。拼反应、猜默契、斗心机，<br class="hero-break">用一局热闹的比赛迎接零点。</p>
+        <div class="hero-actions">
+          <button class="button primary" id="party-cta" type="button" data-action="setup">创建派对<span data-icon="arrow"></span></button>
+          <span class="hero-note"><span data-icon="people"></span> 3–10 人 · 围桌同玩</span>
+        </div>
+      </div>
+      <button class="clock-tile" type="button" data-action="clock" aria-label="查看跨年倒计时">
+        <span><i class="live-dot"></i> 距离零点 <span data-icon="up-right"></span></span>
+        <strong id="clock-mini">-- : -- : --</strong>
+      </button>
+    </section>
+    <section class="modes" aria-labelledby="mode-heading">
+      <div class="section-head"><div><span class="eyebrow section-kicker">玩法 <span></span></span><h2 id="mode-heading">选个玩法</h2></div><p>可单选，也可以三种混着来</p></div>
+      <div class="mode-grid" id="mode-grid"></div>
+    </section>
+    <div class="house-note"><span class="house-icon" data-icon="spark"></span><div><strong>今晚的桌规</strong><span>喝什么自己选，不喝也能拿冠军。</span></div></div>
+  </template>
+</body>
+</html>
